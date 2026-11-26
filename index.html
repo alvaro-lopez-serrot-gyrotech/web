@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="es" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyro Tech · Sitio web</title>
+<meta name="description" content="Gyro Tech pone áreas enteras de tu empresa a funcionar con agentes de IA, sobre los sistemas que tu equipo ya usa. Nada irreversible sin tu OK.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMjMwNkIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEwIj48L2NpcmNsZT48bGluZSB4MT0iMzIiIHkxPSIxIiB4Mj0iMzIiIHkyPSI2MyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjkiPjwvbGluZT48L3N2Zz4=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#081A3D; --azul:#12306B; --medio:#2D4F94; --claro:#6F8BC4; --celeste:#C9D5EE; --bruma:#EEF2F9;
+  --negro:#0B0B0C; --blanco:#FFFFFF; --g1:#4A5160; --g2:#6B7280; --g3:#DDE3EE; --acento:#8FB0F0;
+  --title:'Inter Tight',Inter,system-ui,sans-serif; --text:Inter,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --wrap:1180px; --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:var(--text);color:var(--negro);background:var(--blanco);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:var(--azul)}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--blanco);color:var(--azul);padding:10px 16px;border-radius:999px;z-index:100;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--azul);text-transform:uppercase}
+.dark .eyebrow{color:var(--celeste)}
+h1,h2,h3{font-family:var(--title);font-weight:700;letter-spacing:-.03em;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.04;color:var(--azul);max-width:820px}
+.dark h2{color:var(--blanco)}
+h3{font-size:21px;letter-spacing:-.015em;line-height:1.2}
+p{margin:0}
+.lead{font-size:19px;color:var(--g1);max-width:680px}
+.dark .lead{color:var(--celeste)}
+section{padding:112px 0}
+.sec-head{display:flex;flex-direction:column;gap:18px;margin-bottom:56px}
+.dark{background:var(--noche);color:var(--blanco)}
+.blue{background:var(--azul);color:var(--blanco)}
+.bruma{background:var(--bruma)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--text);text-decoration:none;border:0;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-white{background:var(--blanco);color:var(--noche)}
+.btn-blue{background:var(--azul);color:var(--blanco)}
+.btn-ghost{background:transparent;color:var(--blanco);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn-ghost-blue{background:transparent;color:var(--azul);box-shadow:inset 0 0 0 1.5px var(--azul)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;padding:5px 12px;border-radius:999px;background:var(--bruma);color:var(--azul)}
+.ph{font-family:var(--mono);font-size:13px;background:#FFF4D6;color:#5C4400;padding:2px 8px;border-radius:6px;overflow-wrap:anywhere}
+.contact>*,.hero-inner>*,.calc>*,.meta-grid>*,.team>*{min-width:0}
+
+/* ---------- vidrio ---------- */
+.glass{position:relative;isolation:isolate;border-radius:999px;
+  background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 42%,rgba(255,255,255,.09));
+  -webkit-backdrop-filter:blur(8px) saturate(170%);backdrop-filter:blur(8px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.60), inset 1px 0 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.14),
+             inset 0 -12px 24px rgba(8,26,61,.22), 0 18px 40px rgba(5,15,38,.32), 0 2px 6px rgba(5,15,38,.20)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 18% -10%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}
+.lens-bar{backdrop-filter:url(#gt-lens-bar) blur(6px) saturate(150%)}
+.nav.glass:not(.on-light){background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(8,26,61,.55) 45%,rgba(8,26,61,.45))}
+.lens-card{backdrop-filter:url(#gt-lens-card) blur(14px) saturate(160%)}
+.glass.frost{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(18,48,107,.30) 50%,rgba(255,255,255,.08));
+  -webkit-backdrop-filter:blur(16px) saturate(160%)}
+.glass.light{background:linear-gradient(160deg,rgba(255,255,255,.80),rgba(255,255,255,.58));
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:inset 0 1px 0 #fff, inset 0 0 0 1px rgba(18,48,107,.10), 0 12px 30px rgba(18,48,107,.12), 0 1px 3px rgba(18,48,107,.10)}
+
+/* ---------- navegación ---------- */
+.nav-shell{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 20px}
+.nav{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 8px 0 22px;color:var(--blanco);transition:background .3s, box-shadow .3s, color .3s}
+.nav a{color:inherit;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--title);font-weight:700;font-size:20px;letter-spacing:-.02em}
+.nav-links{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;padding:10px 14px;border-radius:999px;font-size:15px;font-weight:500}
+.nav-links a:hover{background:rgba(255,255,255,.12)}
+.nav .btn{min-height:48px}
+.menu-btn{display:none;width:48px;height:48px;border-radius:999px;border:0;background:transparent;color:inherit;cursor:pointer;align-items:center;justify-content:center}
+.nav.on-light{color:var(--azul)}
+.nav.on-light.glass{background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.62));
+  box-shadow:inset 0 1px 0 #fff, inset 0 0 0 1px rgba(18,48,107,.10), 0 12px 30px rgba(18,48,107,.12)}
+.nav.on-light .nav-links a:hover{background:var(--bruma)}
+.nav.on-light .btn-white{background:var(--azul);color:var(--blanco)}
+.nav.on-light .logo-ko{--ko:var(--azul)}
+.mobile-panel{display:none}
+@media (max-width:1100px){
+  .nav-links,.nav .nav-cta{display:none}
+  .menu-btn{display:inline-flex}
+  .mobile-panel{position:fixed;top:88px;left:16px;right:16px;z-index:49;border-radius:26px;padding:12px;flex-direction:column;gap:4px}
+  .mobile-panel.open{display:flex}
+  .mobile-panel a{display:block;padding:14px 16px;border-radius:16px;color:var(--azul);text-decoration:none;font-weight:500;font-size:17px}
+  .mobile-panel a:hover{background:var(--bruma)}
+  .mobile-panel .btn{margin-top:6px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;min-height:max(720px,100svh);display:flex;align-items:center;padding:150px 0 110px;background:var(--noche)}
+.hero-gyro{position:absolute;left:54%;top:50%;transform:translateY(-50%);width:min(900px,66vw);height:auto;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--noche) 0%,var(--noche) 38%,rgba(8,26,61,.75) 52%,rgba(8,26,61,0) 66%)}
+.hero-inner{z-index:2}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:end;width:100%}
+.hero h1{font-size:clamp(44px,6.6vw,84px);line-height:.98;color:var(--blanco);letter-spacing:-.04em}
+.hero .lead{margin-top:24px;font-size:20px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-note{margin-top:22px;font-size:14px;color:var(--celeste)}
+.ok-card{border-radius:28px;padding:24px;color:var(--blanco);max-width:400px;justify-self:end}
+.ok-card .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ok-card .small{font-family:var(--mono);font-size:12px;color:#E3EAF8}
+.ok-card .title{font-family:var(--title);font-weight:700;font-size:22px;letter-spacing:-.02em;margin-top:12px;line-height:1.2}
+.ok-card .meta{font-size:14px;color:#E3EAF8;margin-top:8px}
+.ok-card .acts{display:flex;gap:8px;margin-top:18px}
+.ok-card .acts span{flex:1;text-align:center;font-size:14px;font-weight:600;padding:11px 0;border-radius:999px}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--blanco);box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@media (max-width:900px){
+  .hero{padding:130px 0 80px;align-items:flex-start}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-gyro{right:-45vw;top:22%;width:120vw;opacity:.55}
+  .ok-card{justify-self:start}
+}
+
+/* ---------- bloques ---------- */
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
+@media (max-width:620px){.g4,.g2{grid-template-columns:1fr}}
+.card{background:var(--blanco);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:10px}
+.bruma .card{box-shadow:0 1px 0 rgba(18,48,107,.06)}
+.line-card{border-top:2px solid var(--azul);padding-top:20px;display:flex;flex-direction:column;gap:8px}
+.line-card p{color:var(--g1);font-size:16px}
+.num{font-family:var(--mono);font-size:13px;color:var(--azul)}
+.dark .num,.blue .num{color:var(--celeste)}
+.muted{color:var(--g1)}
+
+/* problema */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 48px}
+.flow span{font-family:var(--mono);font-size:13px;padding:8px 14px;border-radius:999px;background:var(--bruma);color:var(--azul)}
+.flow i{font-style:normal;color:var(--claro)}
+
+/* metáfora */
+.meta-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.meta-fig{aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
+@media (max-width:900px){.meta-grid{grid-template-columns:1fr}}
+.note{margin-top:28px;padding:22px 24px;border-radius:18px;background:var(--blanco);color:var(--azul);font-size:16px}
+.note b{font-weight:600}
+
+/* método */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{position:relative;padding-top:26px;display:flex;flex-direction:column;gap:8px}
+.steps li::before{content:"";position:absolute;left:0;right:-16px;top:6px;height:2px;background:var(--g3)}
+.steps li::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 3px var(--azul)}
+.steps li:last-child::before{right:0}
+.steps .dur{font-family:var(--mono);font-size:12px;color:var(--azul)}
+.steps p{font-size:15px;color:var(--g1)}
+.steps .free::after{background:var(--azul)}
+@media (max-width:980px){.steps{grid-template-columns:1fr;gap:22px}.steps li{padding:0 0 0 30px}.steps li::before{left:6px;right:auto;top:18px;bottom:-24px;width:2px;height:auto}.steps li:last-child::before{display:none}}
+.team{margin-top:72px;display:grid;gap:48px;align-items:start}
+@media (max-width:900px){.team{grid-template-columns:1fr}}
+
+/* áreas: pestañas */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--blanco);color:var(--azul);font:500 15px var(--text);cursor:pointer;box-shadow:inset 0 0 0 1px var(--g3)}
+.tabs button[aria-selected="true"]{background:var(--azul);color:var(--blanco);box-shadow:none}
+.panel{background:var(--blanco);border-radius:26px;padding:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.panel[hidden]{display:none}
+.panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.panel li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.panel li svg{flex-shrink:0;margin-top:5px}
+.example{background:var(--bruma);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.example .who{font-family:var(--mono);font-size:12px;color:var(--azul)}
+@media (max-width:800px){.panel{grid-template-columns:1fr;padding:24px}}
+
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;position:relative}
+.calc-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.field{display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+.field label{font-weight:500}
+.field .hint{font-size:14px;color:var(--celeste)}
+.field output{font-family:var(--mono);color:var(--blanco)}
+input[type=range]{width:100%;accent-color:var(--celeste);height:28px}
+.result{border-radius:30px;padding:34px;color:var(--blanco)}
+.result .big{font-family:var(--title);font-weight:700;font-size:clamp(56px,7vw,84px);letter-spacing:-.04em;line-height:1}
+.result p{color:#E3EAF8;font-size:15px}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+
+/* garantías */
+.promise{display:flex;gap:16px;align-items:flex-start;padding:22px 0;border-top:1px solid var(--g3)}
+.promise h3{font-size:19px}
+.promise p{color:var(--g1);font-size:16px;margin-top:6px}
+.approvals{background:var(--bruma);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.appr{background:var(--blanco);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.appr .t{font-weight:500;font-size:15px}
+.appr .s{font-family:var(--mono);font-size:12px;color:var(--g2);margin-top:2px}
+.st{font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.st.wait{background:var(--azul);color:var(--blanco)}
+.st.ok{background:var(--bruma);color:var(--azul);box-shadow:inset 0 0 0 1px var(--celeste)}
+
+/* medición */
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:40px}
+.day{background:var(--blanco);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.day b{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--azul)}
+.day p{font-size:15px;color:var(--g1)}
+@media (max-width:900px){.week{grid-template-columns:1fr}}
+.tbl-wrap{overflow-x:auto;border-radius:18px;background:var(--blanco)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th{background:var(--azul);color:var(--blanco);text-align:left;font-weight:500;padding:14px 18px}
+td{padding:14px 18px;border-bottom:1px solid var(--g3)}
+
+/* límites */
+.limits{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.limits .card{border:1px solid var(--g3)}
+.limits ul{margin:6px 0 0;padding-left:20px;color:var(--g1)}
+.limits li{margin:6px 0}
+@media (max-width:800px){.limits{grid-template-columns:1fr}}
+
+/* precios */
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px}
+.price{border-radius:var(--r);padding:26px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--g3);display:flex;flex-direction:column;gap:10px}
+.price.first{background:var(--azul);color:var(--blanco);box-shadow:none}
+.price.first .muted{color:var(--celeste)}
+.price .amt{font-family:var(--title);font-weight:700;font-size:28px;letter-spacing:-.02em}
+.price ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.price.first ul{color:var(--celeste)}
+.price:not(.first) ul{color:var(--g1)}
+@media (max-width:980px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.prices{grid-template-columns:1fr}}
+
+/* preguntas */
+.faq{max-width:860px}
+details{border-top:1px solid var(--g3)}
+details:last-child{border-bottom:1px solid var(--g3)}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;font-family:var(--title);font-weight:600;font-size:20px;letter-spacing:-.01em;color:var(--azul)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--azul);border-bottom:2px solid var(--azul);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding:0 0 22px;color:var(--g1);max-width:720px}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
+.next{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.next li{display:flex;gap:14px;align-items:flex-start;color:var(--celeste)}
+.next b{display:inline-flex;width:30px;height:30px;flex-shrink:0;border-radius:50%;align-items:center;justify-content:center;background:rgba(255,255,255,.12);color:var(--blanco);font:500 13px var(--mono)}
+form{background:var(--blanco);color:var(--negro);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f label{font-weight:500;font-size:15px}
+.f .opt{font-weight:400;color:var(--g2)}
+.f input,.f textarea,.f select{font:inherit;font-size:16px;padding:13px 16px;border-radius:14px;border:1.5px solid var(--g3);background:var(--blanco);color:var(--negro);min-height:50px}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--azul);outline:none;box-shadow:0 0 0 3px rgba(18,48,107,.15)}
+.f .err{display:none;font-size:14px;color:#9B1C1C}
+.f.invalid input,.f.invalid textarea{border-color:#9B1C1C}
+.f.invalid .err{display:block}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--g1)}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--azul);flex-shrink:0}
+.form-msg{display:none;border-radius:14px;padding:14px 16px;background:var(--bruma);color:var(--azul);font-size:15px}
+.form-msg.show{display:block}
+
+
+.nav .btn-white{color:var(--noche)}
+.nav.on-light .btn-white{color:var(--blanco)}
+.blue h2{color:var(--blanco)} .blue .lead,.blue .eyebrow,footer .eyebrow{color:var(--celeste)}
+.mobile-panel.glass.light{background:rgba(255,255,255,.94)}
+@media (max-width:900px){.hero-gyro{left:auto;right:-55vw;top:auto;bottom:-18vw;transform:none;width:115vw;opacity:.35}.hero::before{background:linear-gradient(180deg,rgba(8,26,61,.0) 0%,rgba(8,26,61,0) 100%)}}
+
+
+/* tablero vivo */
+.live{border-radius:28px;padding:22px 22px 18px;color:var(--blanco);width:100%;max-width:420px;justify-self:end}
+.live.glass{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(8,26,61,.66) 42%,rgba(8,26,61,.58))}
+.live .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.live .small{font-family:var(--mono);font-size:12px;color:#E3EAF8}
+.live .task{font-family:var(--title);font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-top:10px;min-height:52px}
+.live ol{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.live li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;font-size:14px;color:rgba(227,234,248,.55);transition:background .35s,color .35s}
+.live li .dot{width:22px;height:22px;flex-shrink:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(227,234,248,.45);display:flex;align-items:center;justify-content:center;transition:all .35s}
+.live li .who{margin-left:auto;font-family:var(--mono);font-size:11px;opacity:.85}
+.live li.done{color:#E3EAF8}
+.live li.done .dot{background:var(--celeste);box-shadow:none}
+.live li.now{color:#fff;background:rgba(255,255,255,.10)}
+.live li.now .dot{box-shadow:inset 0 0 0 2px #fff, 0 0 0 4px rgba(255,255,255,.18)}
+.live li.ok.now .dot{background:#fff;animation:pulse 2.2s infinite}
+.live .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:#E3EAF8;min-height:22px}
+.live .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.18);margin-top:12px;overflow:hidden}
+.live .bar i{display:block;height:3px;background:#fff;width:0;transition:width .5s ease}
+
+/* sala animada */
+.team{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:900px){.team{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.roles{grid-template-columns:minmax(0,1fr)}}
+.sala{background:var(--bruma);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.sala svg{width:100%;height:auto}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.role{background:var(--bruma);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:background .35s, box-shadow .35s}
+.role p{font-size:15px;color:var(--g1)}
+.role.on{background:var(--azul);color:#fff}
+.role.on p,.role.on .num{color:var(--celeste)}
+
+/* entradas al hacer scroll */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.js .rv{opacity:1;transform:none}}
+
+/* redes */
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.social a,.social span.soon{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none}
+.social a{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.social a:hover{background:rgba(255,255,255,.1)}
+.social span.soon{color:var(--celeste);box-shadow:inset 0 0 0 1.5px rgba(201,213,238,.25)}
+
+/* motion */
+.sys{width:100%;height:auto;margin:6px 0 44px}
+.med-head{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;align-items:end}
+.dial{width:230px;height:auto}
+@media (max-width:800px){.med-head{grid-template-columns:1fr}.dial{width:180px}}
+.contact-orbit{position:absolute;right:-180px;bottom:-200px;width:620px;height:620px;pointer-events:none;opacity:.5}
+
+/* video */
+.vid-wrap{position:relative;border-radius:28px;overflow:hidden;background:var(--azul);box-shadow:0 30px 70px rgba(18,48,107,.22);aspect-ratio:16/9}
+.vid-wrap video{width:100%;height:100%;display:block;object-fit:cover}
+.chapters{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chapters button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--bruma);color:var(--azul);font:500 14px var(--text);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chapters button span{font-family:var(--mono);font-size:12px;color:var(--medio)}
+.chapters button.on{background:var(--azul);color:#fff}
+.chapters button.on span{color:var(--celeste)}
+.transcript summary{font-size:16px;padding:16px 36px 16px 0}
+footer{background:var(--noche);color:var(--celeste);padding:64px 0 40px;font-size:15px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer a{color:var(--blanco);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.foot-bottom{margin-top:48px;padding-top:22px;border-top:1px solid rgba(201,213,238,.18);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+@media (max-width:800px){.foot{grid-template-columns:1fr}}
+
+/* FUNDADORES */
+.founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:880px}
+.card.founder{flex-direction:row;align-items:center;gap:22px;padding:24px}
+.founder .ph-img{width:112px;height:112px;border-radius:50%;flex:none;object-fit:cover;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--title);font-weight:700;font-size:36px;letter-spacing:-.02em}
+.founder h3{font-size:21px;margin:0;color:var(--azul)}
+.founder .f-role{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--azul);margin-top:6px}
+@media (max-width:720px){.founders{grid-template-columns:1fr}.founder .ph-img{width:88px;height:88px;font-size:28px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="gt-lens-bar" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feImage href="data:image/png;base64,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" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"></feImage>
+    <feDisplacementMap in="SourceGraphic" in2="m" scale="0.025" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+  </filter>
+  <filter id="gt-lens-card" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feImage href="data:image/png;base64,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BAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAIRgACAAQjAAEAghGAAADBCEAAgGAEIABAMAIQACAYAQgAEIwABAAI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" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"></feImage>
+    <feDisplacementMap in="SourceGraphic" in2="m" scale="0.09" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+  </filter>
+</svg>
+
+<header class="nav-shell">
+  <nav class="nav glass lens-bar" id="nav" aria-label="Principal">
+    <a class="brand" href="#inicio" aria-label="Gyro Tech, inicio"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><mask id="gtko1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"></rect><ellipse cx="32" cy="32" rx="26.5" ry="9.62" fill="none" stroke="#000" stroke-width="3.8" transform="rotate(-28 32 32)"></ellipse><line x1="32" y1="5" x2="32" y2="59" stroke="#000" stroke-width="3.6"></line><circle cx="32" cy="32" r="5" fill="#000"></circle></mask><g mask="url(#gtko1)"><circle cx="32" cy="32" r="26" fill="currentColor"></circle></g><line x1="32" y1="0" x2="32" y2="8" stroke="currentColor" stroke-width="3.6"></line><line x1="32" y1="56" x2="32" y2="64" stroke="currentColor" stroke-width="3.6"></line></svg><span>Gyro Tech</span></a>
+    <ul class="nav-links">
+      <li><a href="#video">Video</a></li>
+      <li><a href="#como">Cómo trabajamos</a></li>
+      <li><a href="#que">Qué automatizamos</a></li>
+      <li><a href="#confianza">Control</a></li>
+      <li><a href="#precios">Cotización</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <a class="btn btn-white nav-cta" href="#contacto">Agendar diagnóstico</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobilePanel" aria-label="Abrir menú">
+      <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1 2h20M1 8h20M1 14h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+  </nav>
+  <div class="mobile-panel glass light" id="mobilePanel">
+    <a href="#video">Video</a>
+    <a href="#como">Cómo trabajamos</a>
+    <a href="#que">Qué automatizamos</a>
+    <a href="#calculadora">Calcular horas</a>
+    <a href="#confianza">Control</a>
+    <a href="#precios">Cotización</a>
+    <a href="#preguntas">Preguntas</a>
+    <a class="btn btn-blue" href="#contacto" style="color:#fff;text-align:center">Agendar diagnóstico</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- HERO -->
+<section class="hero dark" id="inicio" aria-labelledby="h-hero">
+  <svg class="hero-gyro" id="heroGyro" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Automatización con control</div>
+      <h1 id="h-hero" style="margin-top:20px">Tu empresa en movimiento, con el rumbo firme.</h1>
+      <p class="lead">Ponemos áreas enteras de tu empresa a funcionar con agentes de IA, sobre los sistemas que tu equipo ya usa. Los agentes hacen el trabajo repetido. Las decisiones siguen siendo tuyas.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-white" href="#contacto">Agendar diagnóstico de 30 min</a>
+        <a class="btn btn-ghost" href="#video">Ver el video de 70 s</a>
+      </div>
+      <p class="hero-note">Gratis y sin compromiso. Si no conviene automatizar, te lo decimos.</p>
+    </div>
+    <div class="live glass frost lens-card" aria-label="Ejemplo ilustrativo: así avanza una tarea automatizada">
+      <div class="top"><span class="small">ASÍ SE VE UNA TAREA · EJEMPLO</span><span class="small" id="lvArea">COMERCIAL</span></div>
+      <div class="task" id="lvTask">Pedido de presupuesto por mail</div>
+      <ol id="lvSteps">
+        <li><span class="dot" aria-hidden="true"></span><span>Llega el pedido</span><span class="who">MAIL</span></li>
+        <li><span class="dot" aria-hidden="true"></span><span id="lvS2">Un agente arma el borrador</span><span class="who">HACE</span></li>
+        <li><span class="dot" aria-hidden="true"></span><span>Otro agente lo revisa</span><span class="who">REVISA</span></li>
+        <li class="ok"><span class="dot" aria-hidden="true"></span><span>Espera tu OK</span><span class="who">TÚ</span></li>
+      </ol>
+      <div class="bar" aria-hidden="true"><i id="lvBar"></i></div>
+      <div class="foot"><span id="lvFoot">Nada sale sin una persona.</span></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section aria-labelledby="h-prob">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">01 · El problema</div>
+      <h2 id="h-prob">Tu equipo pasa horas copiando datos entre sistemas que no se hablan.</h2>
+    </div>
+    <svg class="sys rv" id="sysSvg" viewBox="0 0 1100 170" role="img" aria-label="Animación: un pedido rebota entre mail, planilla, CRM, presupuesto y WhatsApp por caminos que se cruzan."></svg>
+    <div class="grid g4">
+      <div class="rv line-card"><h3>Mail</h3><p>Consultas que esperan respuesta mientras el equipo atiende otra cosa.</p></div>
+      <div class="rv line-card"><h3>Planillas</h3><p>Datos copiados a mano, en versiones que ya nadie sabe cuál es la buena.</p></div>
+      <div class="rv line-card"><h3>CRM</h3><p>Contactos cargados tarde o sin seguimiento después del primer mensaje.</p></div>
+      <div class="rv line-card"><h3>Banco y ERP</h3><p>Conciliaciones y cobranzas que se hacen a fin de mes, a las apuradas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ HACEMOS -->
+<section class="bruma" aria-labelledby="h-que-hacemos">
+  <div class="wrap meta-grid">
+    <svg class="meta-fig" id="metaGyro" viewBox="0 0 200 200" role="img" aria-label="Giroscopio animado: el cardán gira, el eje queda quieto."></svg>
+    <div>
+      <div class="sec-head" style="margin-bottom:36px">
+        <div class="eyebrow">02 · Qué hacemos</div>
+        <h2 id="h-que-hacemos">Áreas enteras funcionando con agentes, sobre tus sistemas.</h2>
+        <p class="lead">Un giroscopio gira rápido y por eso se mantiene firme. Con los agentes pasa lo mismo: el trabajo se acelera y el rumbo no se mueve.</p>
+      </div>
+      <div class="grid g2">
+        <div class="rv line-card"><span class="num">EL EJE</span><h3>Tu rumbo</h3><p>Las prioridades y los criterios los define el dueño. No cambian solos.</p></div>
+        <div class="rv line-card"><span class="num">EL ROTOR</span><h3>Los agentes</h3><p>Hacen las tareas repetidas de cada día, sin cansarse.</p></div>
+        <div class="rv line-card"><span class="num">LOS ANILLOS</span><h3>Las áreas</h3><p>Comercial, atención, administración, operaciones y marketing.</p></div>
+        <div class="rv line-card"><span class="num">LA BASE</span><h3>Tus sistemas</h3><p>CRM, mail, planillas y ERP. No los reemplazamos: los hacemos trabajar juntos.</p></div>
+      </div>
+      <p class="note"><b>No hacemos software a medida.</b> Tampoco te pedimos cambiar de herramientas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video" aria-labelledby="h-vid">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Cómo funciona · 70 segundos</div>
+      <h2 id="h-vid">Del primer diagnóstico a un área entera funcionando.</h2>
+      <p class="lead">Mira en un minuto cómo trabajamos: dónde empezamos, cómo medimos y quién aprueba cada paso.</p>
+    </div>
+    <div class="vid-wrap rv">
+      <video id="vid" controls playsinline preload="metadata" poster="gyrotech-video-poster.jpg" aria-label="Video: cómo funciona Gyro Tech, 70 segundos, sin voz">
+        <source src="gyrotech-video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <ul class="chapters" aria-label="Ir a una parte del video"><li><button type="button" data-t="0"><span>0:00</span>El problema</button></li><li><button type="button" data-t="8"><span>0:08</span>Gyro Tech</button></li><li><button type="button" data-t="15"><span>0:15</span>Diagnóstico</button></li><li><button type="button" data-t="25"><span>0:25</span>Piloto</button></li><li><button type="button" data-t="37"><span>0:37</span>La sala</button></li><li><button type="button" data-t="52"><span>0:52</span>La HQ</button></li><li><button type="button" data-t="62"><span>1:02</span>Cierre</button></li></ul>
+    <details class="transcript" style="margin-top:18px;border-top:1px solid var(--g3);border-bottom:1px solid var(--g3)">
+      <summary>Leer lo que muestra el video</summary>
+      <p>El problema: el trabajo pasa por mail, planillas, CRM y WhatsApp, y se enreda. Gyro Tech: tu rumbo queda firme mientras el trabajo se acelera. Paso 1, diagnóstico de 30 minutos: vemos tu empresa por áreas y elegimos por dónde empezar. Paso 2, piloto de una semana: una tarea medida en vivo, a mano contra el agente, con datos de ejemplo; el agente propone y una persona aprueba. Paso 3, la sala: los agentes hacen, revisan, anticipan y supervisan; nada irreversible sale sin tu OK. La HQ: todas las áreas, un solo rumbo. Tu empresa en movimiento, con el rumbo firme.</p>
+    </details>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section id="como" aria-labelledby="h-como">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">03 · Cómo trabajamos</div>
+      <h2 id="h-como">Primero se prueba. Después se escala.</h2>
+      <p class="lead">Arrancamos con una sola tarea, la medimos contra cómo se hace hoy y recién ahí sumamos áreas. Cada paso tiene un plazo claro y algo que puedes ver.</p>
+    </div>
+    <ol class="steps">
+      <li class="free"><span class="dur">30 MIN · GRATIS</span><h3>Diagnóstico corto</h3><p>Una charla para entender cómo trabaja tu equipo y encontrar la tarea que más tiempo lleva.</p></li>
+      <li><span class="dur">1 SEMANA</span><h3>Piloto</h3><p>Automatizamos esa tarea con datos inventados y la medimos en vivo contra el proceso manual.</p></li>
+      <li><span class="dur">1 A 2 SEMANAS</span><h3>Diagnóstico completo</h3><p>El mapa de tus áreas y la fuente de verdad de cada proceso.</p></li>
+      <li><span class="dur">≈ 4 SEMANAS</span><h3>Sala</h3><p>Un área entera funcionando con su propio equipo de agentes.</p></li>
+      <li><span class="dur">MENSUAL</span><h3>Abono</h3><p>Supervisión, ajustes y áreas nuevas a medida que tu empresa crece.</p></li>
+    </ol>
+    <div class="team">
+      <div class="sala rv">
+        <div class="eyebrow">Una sala por dentro</div>
+        <svg id="salaSvg" viewBox="0 0 520 380" role="img" aria-label="Diagrama animado: cuatro agentes en órbita alrededor del eje; el trabajo pasa por cada uno y baja al eje, donde espera la aprobación de una persona."></svg>
+        <p class="muted" style="font-size:14px">El trabajo pasa por los cuatro roles y baja al eje: ahí decide una persona.</p>
+      </div>
+      <div class="rv">
+        <div class="eyebrow">Cada área tiene su equipo</div>
+        <h3 style="font-size:28px;margin-top:12px;color:var(--azul)">Cuatro roles, y una persona que aprueba.</h3>
+        <p class="muted" style="margin-top:12px">Todo se ve en la HQ, un tablero donde tu equipo aprueba lo que sale y sigue lo que pasa en cada área.</p>
+        <div class="roles" id="roles">
+          <div class="role"><span class="num">01</span><h3>Hacen</h3><p>Ejecutan la tarea: responden, cargan, arman borradores.</p></div>
+          <div class="role"><span class="num">02</span><h3>Revisan</h3><p>Controlan el trabajo de otro agente antes de que llegue a una persona.</p></div>
+          <div class="role"><span class="num">03</span><h3>Anticipan</h3><p>Avisan lo que viene: vencimientos, faltantes, picos de consultas.</p></div>
+          <div class="role"><span class="num">04</span><h3>Supervisan</h3><p>Miran el conjunto y levantan la mano cuando algo no cierra.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ AUTOMATIZAMOS -->
+<section class="bruma" id="que" aria-labelledby="h-que">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">04 · Qué automatizamos</div>
+      <h2 id="h-que">Las tareas que se repiten todas las semanas.</h2>
+      <p class="lead">Pensado para empresas de servicios de 5 a 50 personas. Elige un área para ver ejemplos.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Áreas">
+      <button role="tab" id="t-com" aria-selected="true" aria-controls="p-com">Comercial</button>
+      <button role="tab" id="t-ate" aria-selected="false" aria-controls="p-ate" tabindex="-1">Atención</button>
+      <button role="tab" id="t-adm" aria-selected="false" aria-controls="p-adm" tabindex="-1">Administración</button>
+      <button role="tab" id="t-ope" aria-selected="false" aria-controls="p-ope" tabindex="-1">Operaciones</button>
+      <button role="tab" id="t-mkt" aria-selected="false" aria-controls="p-mkt" tabindex="-1">Marketing</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-com" aria-labelledby="t-com" tabindex="0">
+      <div><h3 style="color:var(--azul);margin-bottom:18px">Comercial</h3><ul><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Seguimiento de contactos y propuestas abiertas</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Presupuesto armado desde un pedido</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Recordatorios para que nadie quede sin respuesta</span></li></ul></div>
+      <div class="example"><span class="who">EJEMPLO</span><h3>Presupuesto desde un pedido</h3><p class="muted">El pedido que llega por mail se convierte en un presupuesto armado con tu lista de precios.</p><span class="tag" style="background:#fff;align-self:flex-start">El total lo confirma una persona</span></div></div>
+    <div class="panel" role="tabpanel" id="p-ate" aria-labelledby="t-ate" tabindex="0" hidden>
+      <div><h3 style="color:var(--azul);margin-bottom:18px">Atención</h3><ul><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Respuesta a consultas con la voz de tu empresa</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Clasificación y derivación de casos</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Resumen diario de lo pendiente</span></li></ul></div>
+      <div class="example"><span class="who">EJEMPLO</span><h3>Respuesta a consultas</h3><p class="muted">Borradores de respuesta con el tono de tu empresa, basados en tu información real.</p><span class="tag" style="background:#fff;align-self:flex-start">Sale cuando alguien lo aprueba</span></div></div>
+    <div class="panel" role="tabpanel" id="p-adm" aria-labelledby="t-adm" tabindex="0" hidden>
+      <div><h3 style="color:var(--azul);margin-bottom:18px">Administración</h3><ul><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Conciliación bancaria</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Cobranzas y avisos de vencimiento</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Carga de comprobantes</span></li></ul></div>
+      <div class="example"><span class="who">EJEMPLO</span><h3>Conciliación bancaria</h3><p class="muted">El agente cruza los movimientos del banco con las facturas y marca solo lo que no coincide.</p><span class="tag" style="background:#fff;align-self:flex-start">Lo dudoso lo resuelve una persona</span></div></div>
+    <div class="panel" role="tabpanel" id="p-ope" aria-labelledby="t-ope" tabindex="0" hidden>
+      <div><h3 style="color:var(--azul);margin-bottom:18px">Operaciones</h3><ul><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Coordinación de pedidos entre planilla y mail</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Estado de trabajos para el equipo</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Avisos de faltantes</span></li></ul></div>
+      <div class="example"><span class="who">EJEMPLO</span><h3>Estado de trabajos</h3><p class="muted">Cada mañana el equipo recibe qué está en curso, qué se atrasó y qué necesita una decisión.</p><span class="tag" style="background:#fff;align-self:flex-start">Las prioridades las define el dueño</span></div></div>
+    <div class="panel" role="tabpanel" id="p-mkt" aria-labelledby="t-mkt" tabindex="0" hidden>
+      <div><h3 style="color:var(--azul);margin-bottom:18px">Marketing</h3><ul><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Borradores de publicaciones y newsletters</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Orden de contactos y listas</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12306B"></circle><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Calendario de contenidos</span></li></ul></div>
+      <div class="example"><span class="who">EJEMPLO</span><h3>Borradores de publicaciones</h3><p class="muted">Ideas y textos con la voz de la marca, listos para revisar.</p><span class="tag" style="background:#fff;align-self:flex-start">Nada se publica sin aprobación</span></div></div>
+    
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="blue" id="calculadora" aria-labelledby="h-calc" style="position:relative;overflow:hidden">
+  <svg class="calc-bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g opacity="0.32"><circle cx="42.9" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="42.9" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(-28 42.9 50.0)"></ellipse><line x1="42.9" y1="35.0" x2="42.9" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="128.6" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="128.6" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(-13 128.6 50.0)"></ellipse><line x1="128.6" y1="35.0" x2="128.6" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="214.3" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="214.3" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(2 214.3 50.0)"></ellipse><line x1="214.3" y1="35.0" x2="214.3" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="300.0" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="300.0" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(17 300.0 50.0)"></ellipse><line x1="300.0" y1="35.0" x2="300.0" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="385.7" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="385.7" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(32 385.7 50.0)"></ellipse><line x1="385.7" y1="35.0" x2="385.7" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="471.4" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="471.4" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(47 471.4 50.0)"></ellipse><line x1="471.4" y1="35.0" x2="471.4" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="557.1" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="557.1" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(62 557.1 50.0)"></ellipse><line x1="557.1" y1="35.0" x2="557.1" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="642.9" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="642.9" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(77 642.9 50.0)"></ellipse><line x1="642.9" y1="35.0" x2="642.9" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="728.6" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="728.6" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(92 728.6 50.0)"></ellipse><line x1="728.6" y1="35.0" x2="728.6" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="814.3" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="814.3" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(107 814.3 50.0)"></ellipse><line x1="814.3" y1="35.0" x2="814.3" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="900.0" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="900.0" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(122 900.0 50.0)"></ellipse><line x1="900.0" y1="35.0" x2="900.0" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="985.7" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="985.7" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(137 985.7 50.0)"></ellipse><line x1="985.7" y1="35.0" x2="985.7" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1071.4" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1071.4" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(152 1071.4 50.0)"></ellipse><line x1="1071.4" y1="35.0" x2="1071.4" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1157.1" cy="50.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1157.1" cy="50.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(167 1157.1 50.0)"></ellipse><line x1="1157.1" y1="35.0" x2="1157.1" y2="65.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="42.9" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="42.9" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(-13 42.9 150.0)"></ellipse><line x1="42.9" y1="135.0" x2="42.9" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="128.6" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="128.6" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(2 128.6 150.0)"></ellipse><line x1="128.6" y1="135.0" x2="128.6" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="214.3" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="214.3" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(17 214.3 150.0)"></ellipse><line x1="214.3" y1="135.0" x2="214.3" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="300.0" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="300.0" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(32 300.0 150.0)"></ellipse><line x1="300.0" y1="135.0" x2="300.0" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="385.7" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="385.7" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(47 385.7 150.0)"></ellipse><line x1="385.7" y1="135.0" x2="385.7" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="471.4" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="471.4" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(62 471.4 150.0)"></ellipse><line x1="471.4" y1="135.0" x2="471.4" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="557.1" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="557.1" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(77 557.1 150.0)"></ellipse><line x1="557.1" y1="135.0" x2="557.1" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="642.9" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="642.9" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(92 642.9 150.0)"></ellipse><line x1="642.9" y1="135.0" x2="642.9" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="728.6" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="728.6" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(107 728.6 150.0)"></ellipse><line x1="728.6" y1="135.0" x2="728.6" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="814.3" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="814.3" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(122 814.3 150.0)"></ellipse><line x1="814.3" y1="135.0" x2="814.3" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="900.0" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="900.0" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(137 900.0 150.0)"></ellipse><line x1="900.0" y1="135.0" x2="900.0" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="985.7" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="985.7" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(152 985.7 150.0)"></ellipse><line x1="985.7" y1="135.0" x2="985.7" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1071.4" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1071.4" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(167 1071.4 150.0)"></ellipse><line x1="1071.4" y1="135.0" x2="1071.4" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1157.1" cy="150.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1157.1" cy="150.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(182 1157.1 150.0)"></ellipse><line x1="1157.1" y1="135.0" x2="1157.1" y2="165.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="42.9" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="42.9" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(2 42.9 250.0)"></ellipse><line x1="42.9" y1="235.0" x2="42.9" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="128.6" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="128.6" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(17 128.6 250.0)"></ellipse><line x1="128.6" y1="235.0" x2="128.6" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="214.3" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="214.3" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(32 214.3 250.0)"></ellipse><line x1="214.3" y1="235.0" x2="214.3" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="300.0" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="300.0" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(47 300.0 250.0)"></ellipse><line x1="300.0" y1="235.0" x2="300.0" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="385.7" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="385.7" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(62 385.7 250.0)"></ellipse><line x1="385.7" y1="235.0" x2="385.7" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="471.4" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="471.4" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(77 471.4 250.0)"></ellipse><line x1="471.4" y1="235.0" x2="471.4" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="557.1" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="557.1" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(92 557.1 250.0)"></ellipse><line x1="557.1" y1="235.0" x2="557.1" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="642.9" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="642.9" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(107 642.9 250.0)"></ellipse><line x1="642.9" y1="235.0" x2="642.9" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="728.6" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="728.6" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(122 728.6 250.0)"></ellipse><line x1="728.6" y1="235.0" x2="728.6" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="814.3" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="814.3" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(137 814.3 250.0)"></ellipse><line x1="814.3" y1="235.0" x2="814.3" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="900.0" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="900.0" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(152 900.0 250.0)"></ellipse><line x1="900.0" y1="235.0" x2="900.0" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="985.7" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="985.7" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(167 985.7 250.0)"></ellipse><line x1="985.7" y1="235.0" x2="985.7" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1071.4" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1071.4" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(182 1071.4 250.0)"></ellipse><line x1="1071.4" y1="235.0" x2="1071.4" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1157.1" cy="250.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1157.1" cy="250.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(197 1157.1 250.0)"></ellipse><line x1="1157.1" y1="235.0" x2="1157.1" y2="265.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="42.9" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="42.9" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(17 42.9 350.0)"></ellipse><line x1="42.9" y1="335.0" x2="42.9" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="128.6" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="128.6" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(32 128.6 350.0)"></ellipse><line x1="128.6" y1="335.0" x2="128.6" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="214.3" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="214.3" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(47 214.3 350.0)"></ellipse><line x1="214.3" y1="335.0" x2="214.3" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="300.0" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="300.0" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(62 300.0 350.0)"></ellipse><line x1="300.0" y1="335.0" x2="300.0" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="385.7" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="385.7" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(77 385.7 350.0)"></ellipse><line x1="385.7" y1="335.0" x2="385.7" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="471.4" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="471.4" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(92 471.4 350.0)"></ellipse><line x1="471.4" y1="335.0" x2="471.4" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="557.1" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="557.1" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(107 557.1 350.0)"></ellipse><line x1="557.1" y1="335.0" x2="557.1" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="642.9" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="642.9" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(122 642.9 350.0)"></ellipse><line x1="642.9" y1="335.0" x2="642.9" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="728.6" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="728.6" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(137 728.6 350.0)"></ellipse><line x1="728.6" y1="335.0" x2="728.6" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="814.3" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="814.3" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(152 814.3 350.0)"></ellipse><line x1="814.3" y1="335.0" x2="814.3" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="900.0" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="900.0" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(167 900.0 350.0)"></ellipse><line x1="900.0" y1="335.0" x2="900.0" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="985.7" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="985.7" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(182 985.7 350.0)"></ellipse><line x1="985.7" y1="335.0" x2="985.7" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1071.4" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1071.4" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(197 1071.4 350.0)"></ellipse><line x1="1071.4" y1="335.0" x2="1071.4" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1157.1" cy="350.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1157.1" cy="350.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(212 1157.1 350.0)"></ellipse><line x1="1157.1" y1="335.0" x2="1157.1" y2="365.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="42.9" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="42.9" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(32 42.9 450.0)"></ellipse><line x1="42.9" y1="435.0" x2="42.9" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="128.6" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="128.6" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(47 128.6 450.0)"></ellipse><line x1="128.6" y1="435.0" x2="128.6" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="214.3" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="214.3" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(62 214.3 450.0)"></ellipse><line x1="214.3" y1="435.0" x2="214.3" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="300.0" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="300.0" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(77 300.0 450.0)"></ellipse><line x1="300.0" y1="435.0" x2="300.0" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="385.7" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="385.7" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(92 385.7 450.0)"></ellipse><line x1="385.7" y1="435.0" x2="385.7" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="471.4" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="471.4" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(107 471.4 450.0)"></ellipse><line x1="471.4" y1="435.0" x2="471.4" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="557.1" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="557.1" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(122 557.1 450.0)"></ellipse><line x1="557.1" y1="435.0" x2="557.1" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="642.9" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="642.9" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(137 642.9 450.0)"></ellipse><line x1="642.9" y1="435.0" x2="642.9" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="728.6" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="728.6" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(152 728.6 450.0)"></ellipse><line x1="728.6" y1="435.0" x2="728.6" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="814.3" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="814.3" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(167 814.3 450.0)"></ellipse><line x1="814.3" y1="435.0" x2="814.3" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="900.0" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="900.0" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(182 900.0 450.0)"></ellipse><line x1="900.0" y1="435.0" x2="900.0" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="985.7" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="985.7" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(197 985.7 450.0)"></ellipse><line x1="985.7" y1="435.0" x2="985.7" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1071.4" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1071.4" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(212 1071.4 450.0)"></ellipse><line x1="1071.4" y1="435.0" x2="1071.4" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1157.1" cy="450.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1157.1" cy="450.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(227 1157.1 450.0)"></ellipse><line x1="1157.1" y1="435.0" x2="1157.1" y2="465.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="42.9" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="42.9" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(47 42.9 550.0)"></ellipse><line x1="42.9" y1="535.0" x2="42.9" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="128.6" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="128.6" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(62 128.6 550.0)"></ellipse><line x1="128.6" y1="535.0" x2="128.6" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="214.3" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="214.3" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(77 214.3 550.0)"></ellipse><line x1="214.3" y1="535.0" x2="214.3" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="300.0" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="300.0" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(92 300.0 550.0)"></ellipse><line x1="300.0" y1="535.0" x2="300.0" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="385.7" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="385.7" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(107 385.7 550.0)"></ellipse><line x1="385.7" y1="535.0" x2="385.7" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="471.4" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="471.4" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(122 471.4 550.0)"></ellipse><line x1="471.4" y1="535.0" x2="471.4" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="557.1" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="557.1" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(137 557.1 550.0)"></ellipse><line x1="557.1" y1="535.0" x2="557.1" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="642.9" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="642.9" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(152 642.9 550.0)"></ellipse><line x1="642.9" y1="535.0" x2="642.9" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="728.6" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="728.6" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(167 728.6 550.0)"></ellipse><line x1="728.6" y1="535.0" x2="728.6" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="814.3" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="814.3" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(182 814.3 550.0)"></ellipse><line x1="814.3" y1="535.0" x2="814.3" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="900.0" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="900.0" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(197 900.0 550.0)"></ellipse><line x1="900.0" y1="535.0" x2="900.0" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="985.7" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="985.7" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(212 985.7 550.0)"></ellipse><line x1="985.7" y1="535.0" x2="985.7" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1071.4" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1071.4" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(227 1071.4 550.0)"></ellipse><line x1="1071.4" y1="535.0" x2="1071.4" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1157.1" cy="550.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1157.1" cy="550.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(242 1157.1 550.0)"></ellipse><line x1="1157.1" y1="535.0" x2="1157.1" y2="565.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="42.9" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="42.9" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(62 42.9 650.0)"></ellipse><line x1="42.9" y1="635.0" x2="42.9" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="128.6" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="128.6" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(77 128.6 650.0)"></ellipse><line x1="128.6" y1="635.0" x2="128.6" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="214.3" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="214.3" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(92 214.3 650.0)"></ellipse><line x1="214.3" y1="635.0" x2="214.3" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="300.0" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="300.0" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(107 300.0 650.0)"></ellipse><line x1="300.0" y1="635.0" x2="300.0" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="385.7" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="385.7" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(122 385.7 650.0)"></ellipse><line x1="385.7" y1="635.0" x2="385.7" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="471.4" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="471.4" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(137 471.4 650.0)"></ellipse><line x1="471.4" y1="635.0" x2="471.4" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="557.1" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="557.1" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(152 557.1 650.0)"></ellipse><line x1="557.1" y1="635.0" x2="557.1" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="642.9" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="642.9" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(167 642.9 650.0)"></ellipse><line x1="642.9" y1="635.0" x2="642.9" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="728.6" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="728.6" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(182 728.6 650.0)"></ellipse><line x1="728.6" y1="635.0" x2="728.6" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="814.3" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="814.3" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(197 814.3 650.0)"></ellipse><line x1="814.3" y1="635.0" x2="814.3" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="900.0" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="900.0" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(212 900.0 650.0)"></ellipse><line x1="900.0" y1="635.0" x2="900.0" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="985.7" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="985.7" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(227 985.7 650.0)"></ellipse><line x1="985.7" y1="635.0" x2="985.7" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1071.4" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1071.4" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(242 1071.4 650.0)"></ellipse><line x1="1071.4" y1="635.0" x2="1071.4" y2="665.0" stroke="#24427F" stroke-width="1.2"></line><circle cx="1157.1" cy="650.0" r="11" fill="none" stroke="#24427F" stroke-width="1.2"></circle><ellipse cx="1157.1" cy="650.0" rx="11" ry="4" fill="none" stroke="#2D4F94" stroke-width="1.6" transform="rotate(257 1157.1 650.0)"></ellipse><line x1="1157.1" y1="635.0" x2="1157.1" y2="665.0" stroke="#24427F" stroke-width="1.2"></line></g></svg>
+  <div class="wrap calc">
+    <div>
+      <div class="sec-head" style="margin-bottom:32px">
+        <div class="eyebrow">05 · Calcula tus horas</div>
+        <h2 id="h-calc">¿Cuántas horas podría liberar tu equipo?</h2>
+        <p class="lead">Una estimación prudente para una sola tarea. El número real lo mide el piloto.</p>
+      </div>
+      <div class="field"><label for="cPeople">Personas que hacen la tarea</label><input type="range" id="cPeople" min="1" max="20" value="3"><div class="hint"><output for="cPeople" id="oPeople">3 personas</output></div></div>
+      <div class="field"><label for="cHours">Horas por semana que le dedica cada una</label><input type="range" id="cHours" min="1" max="20" value="5"><div class="hint"><output for="cHours" id="oHours">5 horas</output></div></div>
+      <div class="field"><label for="cShare">Parte de la tarea que suele poder automatizarse</label><input type="range" id="cShare" min="20" max="70" step="5" value="40"><div class="hint"><output for="cShare" id="oShare">40%</output> · Dejamos el tope en 70%: siempre queda trabajo para una persona.</div></div>
+    </div>
+    <div class="result glass frost lens-card" aria-live="polite">
+      <div class="eyebrow" style="color:#E3EAF8">Estimación · no es una promesa</div>
+      <div class="big" style="margin-top:14px"><span id="rMonth">26</span> h</div>
+      <p style="margin-top:6px">por mes que tu equipo podría dedicar a otra cosa.</p>
+      <p style="margin-top:18px">Equivale a <b id="rDays" style="color:#fff">3,2</b> jornadas de 8 horas. Supone 4,3 semanas por mes y que la persona sigue revisando lo que hacen los agentes.</p>
+      <a class="btn btn-white" href="#contacto" style="margin-top:24px">Medirlo con un piloto</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROL -->
+<section id="confianza" aria-labelledby="h-conf">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">06 · Control</div>
+      <h2 id="h-conf">Piloto automático, con tu equipo al mando.</h2>
+      <p class="lead">El primer piloto automático de avión usaba giroscopios, y siempre había un piloto en la cabina. Trabajamos con la misma regla.</p>
+    </div>
+    <div class="grid g2" style="gap:56px;align-items:start">
+      <div>
+        <div class="rv promise"><span class="num">01</span><div><h3>Nada irreversible sin tu OK</h3><p>Mails, pagos y publicaciones quedan como borrador hasta que la persona a cargo los aprueba.</p></div></div>
+        <div class="rv promise"><span class="num">02</span><div><h3>Todo queda en tu cuenta</h3><p>Los agentes, los documentos y los datos viven en las cuentas de tu empresa. Si un día dejamos de trabajar juntos, todo sigue siendo tuyo.</p></div></div>
+        <div class="rv promise"><span class="num">03</span><div><h3>Procesos, no datos sensibles</h3><p>Para diseñar cada área documentamos pasos, reglas y responsables. En el piloto usamos datos inventados.</p></div></div>
+        <div class="rv promise"><span class="num">04</span><div><h3>Medimos contra cómo trabajas hoy</h3><p>Antes de automatizar medimos el proceso actual. Después comparamos con los mismos criterios.</p></div></div>
+        <div class="promise" style="border-bottom:1px solid var(--g3)"><span class="num">05</span><div><h3>Te decimos lo que todavía no anda</h3><p>Hay tareas donde la automatización falla. Te lo decimos antes de empezar, no después.</p></div></div>
+      </div>
+      <div>
+        <div class="approvals" role="img" aria-label="Ejemplo ilustrativo de la bandeja de aprobaciones de la HQ, con datos inventados">
+          <div class="row" style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px 8px"><span class="eyebrow">HQ · Aprobaciones</span><span class="tag" style="background:#fff">Ejemplo</span></div>
+          <div class="appr"><div><div class="t">Mail de cobranza · Cliente Ejemplo</div><div class="s">Administración · borrador</div></div><span class="st wait">Espera tu OK</span></div>
+          <div class="appr"><div><div class="t">Presupuesto EJ-014</div><div class="s">Comercial · revisado por agente</div></div><span class="st wait">Total a confirmar</span></div>
+          <div class="appr"><div><div class="t">Respuesta a consulta de envío</div><div class="s">Atención · enviado por una persona</div></div><span class="st ok">Aprobado</span></div>
+          <div class="appr"><div><div class="t">Post de novedades</div><div class="s">Marketing · borrador</div></div><span class="st wait">Espera tu OK</span></div>
+        </div>
+        <p class="muted" style="font-size:14px;margin-top:12px">Datos inventados para mostrar cómo se ve. Nada sale sin aprobación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDICIÓN -->
+<section class="bruma" aria-labelledby="h-med">
+  <div class="wrap">
+    <div class="med-head" style="margin-bottom:56px">
+      <div class="sec-head rv" style="margin-bottom:0">
+        <div class="eyebrow">07 · Cómo medimos</div>
+        <h2 id="h-med">Una semana de piloto, medida en vivo.</h2>
+        <p class="lead">No te pedimos que nos creas. Los números los pone tu propio proceso.</p>
+      </div>
+      <svg class="dial rv" id="dialSvg" viewBox="0 0 230 150" aria-hidden="true"></svg>
+    </div>
+    <div class="week">
+      <div class="rv day"><b>DÍA 1</b><p>Elegimos la tarea y medimos cómo se hace hoy, a mano.</p></div>
+      <div class="rv day"><b>DÍAS 2 Y 3</b><p>Armamos el agente con datos inventados que copian el formato real.</p></div>
+      <div class="rv day"><b>DÍA 4</b><p>Corrida en paralelo: el mismo lote, a mano y con agente.</p></div>
+      <div class="rv day"><b>DÍA 5</b><p>Ajustes con tu equipo sobre lo que salió mal.</p></div>
+      <div class="day" style="background:var(--azul);color:#fff"><b style="color:var(--celeste)">CIERRE</b><p style="color:var(--celeste)">Comparación y decisión: seguir, ajustar o frenar.</p></div>
+    </div>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabla de ejemplo: qué medimos en un piloto">
+      <table>
+        <caption style="text-align:left;padding:16px 18px;font-family:var(--mono);font-size:12px;color:var(--g2)">EJEMPLO · TAREA: PRESUPUESTO DESDE UN PEDIDO</caption>
+        <thead><tr><th scope="col">Qué medimos</th><th scope="col">Proceso manual</th><th scope="col">Con agente</th></tr></thead>
+        <tbody>
+          <tr><td>Tiempo por presupuesto</td><td>Se mide en el piloto</td><td>Se mide en el piloto</td></tr>
+          <tr><td>Errores detectados en la revisión</td><td>Se mide en el piloto</td><td>Se mide en el piloto</td></tr>
+          <tr><td>Tiempo hasta responder al cliente</td><td>Se mide en el piloto</td><td>Se mide en el piloto</td></tr>
+          <tr><td>Casos que necesitaron una persona</td><td>Todos</td><td>Se mide en el piloto</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:12px">La tabla muestra qué se mide, no un resultado. El total del presupuesto siempre lo confirma una persona.</p>
+  </div>
+</section>
+
+<!-- LÍMITES -->
+<section aria-labelledby="h-lim">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">08 · Con honestidad</div>
+      <h2 id="h-lim">Lo que hacemos bien, y lo que todavía no.</h2>
+    </div>
+    <div class="limits">
+      <div class="card" style="background:var(--bruma);border-color:var(--bruma)"><h3 style="color:var(--azul)">Funciona bien en</h3>
+        <ul><li>Tareas que se repiten con reglas claras.</li><li>Borradores que una persona revisa antes de salir.</li><li>Pasar datos de un sistema a otro.</li><li>Avisos, recordatorios y seguimientos a tiempo.</li></ul></div>
+      <div class="card"><h3 style="color:var(--azul)">Todavía falla en</h3>
+        <ul><li>Decisiones con criterio fino o mucho contexto.</li><li>Casos raros que nunca se vieron antes.</li><li>Procesos donde nadie sabe cuál es el dato correcto.</li><li>Sistemas viejos que solo se usan por pantalla: ahí es más frágil.</li></ul>
+        <p class="muted" style="font-size:15px;margin-top:8px">Por eso los montos, los pagos y los mensajes delicados siempre pasan por una persona.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section class="bruma" id="precios" aria-labelledby="h-pre">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">09 · Cotización</div>
+      <h2 id="h-pre">Cada empresa es distinta. La propuesta también.</h2>
+      <p class="lead">Primero vemos tu caso en una reunión de demo y exploración, gratis. Con eso te armamos una propuesta a medida para automatizar una tarea o un área entera. Sin letra chica ni permanencia: cada etapa se aprueba por separado.</p>
+    </div>
+    <div class="prices">
+      <div class="rv price first"><span class="num">PRIMER PASO</span><h3>Demo y exploración</h3><div class="amt">Gratis</div><p class="muted">30 minutos por videollamada.</p><ul><li>Te mostramos cómo trabaja una sala.</li><li>Encontramos la tarea que más tiempo lleva.</li></ul></div>
+      <div class="rv price"><span class="num">DESPUÉS</span><h3>Propuesta a medida</h3><div class="amt" style="font-size:22px">Según tu caso</div><p class="muted">Una tarea, un área o la empresa entera.</p><ul><li>Alcance, plazos y números claros.</li><li>Tú decides si sigues.</li></ul></div>
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:16px">Las licencias de Claude van a nombre de tu empresa y se pagan aparte, directo al proveedor.</p>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section id="preguntas" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">10 · Preguntas</div>
+      <h2 id="h-faq">Respuestas directas.</h2>
+      <p class="lead">Incluidas las que no son las que alguien quiere escuchar.</p>
+    </div>
+    <div class="faq">
+      <details><summary>¿Esto reemplaza a mi equipo?</summary><p>No. Los agentes se encargan de las tareas repetidas y tu equipo sigue decidiendo y aprobando. La idea es liberar horas para el trabajo que hoy no llega a hacerse: atender mejor, vender más, pensar.</p></details>
+      <details><summary>¿Qué pasa con mis datos?</summary><p>Todo queda en las cuentas de tu empresa. Para diseñar cada área documentamos la estructura de los procesos, no los datos sensibles. En el piloto trabajamos con datos inventados.</p></details>
+      <details><summary>¿Qué sistemas conectan?</summary><p>Los que tu empresa ya usa: CRM, mail, planillas, ERP, calendarios y mensajería, entre otros. En el diagnóstico corto revisamos los tuyos y te decimos cuáles se pueden conectar y cuáles no.</p></details>
+      <details><summary>¿Y si ya tengo un CRM?</summary><p>Mejor. No lo reemplazamos: hacemos que trabaje junto con el resto de tus herramientas, para que nadie copie datos a mano.</p></details>
+      <details><summary>¿Cuánto tarda?</summary><p>El diagnóstico corto, 30 minutos. El piloto, una semana. El diagnóstico completo, de 1 a 2 semanas. Un área completa, unas 4 semanas. Depende de cómo estén tus sistemas y del tiempo de tu equipo.</p></details>
+      <details><summary>¿Puedo frenar en cualquier momento?</summary><p>Sí. Cada etapa se aprueba por separado y el abono no tiene permanencia. Si frenas, todo lo armado queda en tu cuenta.</p></details>
+      <details><summary>¿Trabajan con estudios contables?</summary><p>Sí. Los estudios contables pueden sumarse como aliados y acercar a sus clientes. <span class="ph">[CONDICIONES DEL CANAL A COMPLETAR]</span></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDADORES -->
+<section class="bruma" id="equipo" aria-labelledby="h-eq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">11 · Quiénes somos</div>
+      <h2 id="h-eq">Detrás de cada sala, personas.</h2>
+      <p class="lead">Gyro Tech la fundamos en 2026 Marco Saluzzi y Álvaro López Serrot.</p>
+    </div>
+    <div class="founders">
+      <div class="card founder rv"><img class="ph-img" src="fundadores/marco.jpg" width="112" height="112" alt="Marco Saluzzi" loading="lazy"><div><h3>Marco Saluzzi</h3><div class="f-role">Founder</div></div></div>
+      <div class="card founder rv"><img class="ph-img" src="fundadores/alvaro.jpg" width="112" height="112" alt="Álvaro López Serrot" loading="lazy"><div><h3>Álvaro López Serrot</h3><div class="f-role">Founder</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="dark" id="contacto" aria-labelledby="h-con" style="position:relative;overflow:hidden">
+  <svg class="contact-orbit" id="orbitSvg" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <div class="wrap contact" style="position:relative;z-index:1">
+    <div>
+      <div class="eyebrow">12 · Diagnóstico de 30 min</div>
+      <h2 id="h-con" style="margin-top:18px">¿Qué quieres que haga tu equipo con las horas que se liberen?</h2>
+      <p class="lead" style="margin-top:18px">Empezamos por la tarea que más tiempo les lleva. En 30 minutos, sin costo, vemos si se puede automatizar y por dónde empezar.</p>
+      <ol class="next" aria-label="Qué pasa después de escribirnos">
+        <li><b>1</b><span>Te respondemos en minutos para elegir día y hora.</span></li>
+        <li><b>2</b><span>Charlamos 30 minutos por videollamada. No hace falta preparar nada.</span></li>
+        <li><b>3</b><span>Te mandamos un resumen con lo que vimos. Tú decides si sigues.</span></li>
+      </ol>
+      <p style="margin-top:28px;color:var(--celeste);font-size:15px">También por mail: <a href="mailto:admin@gyro-tech.io" style="color:#fff">admin@gyro-tech.io</a></p>
+      <div class="social" aria-label="Redes de Gyro Tech">
+        <a href="https://www.instagram.com/gyrotech.io/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/company/gyrotech-io" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://www.tiktok.com/@gyrotech.io" target="_blank" rel="noopener">TikTok <span aria-hidden="true">↗</span></a>
+        <a href="https://wa.me/5491156389362" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <form id="form" novalidate aria-describedby="formNote">
+      <div class="f" id="fName"><label for="name">Nombre</label><input id="name" name="name" autocomplete="name" required><span class="err" id="eName">Escribe tu nombre.</span></div>
+      <div class="f"><label for="company">Empresa <span class="opt">(opcional)</span></label><input id="company" name="company" autocomplete="organization"></div>
+      <div class="f" id="fMail"><label for="mail">Mail</label><input id="mail" name="mail" type="email" autocomplete="email" required aria-describedby="eMail"><span class="err" id="eMail">Revisa el mail: parece incompleto.</span></div>
+      <div class="f"><label for="task">La tarea que más tiempo les lleva <span class="opt">(opcional)</span></label><textarea id="task" name="task" placeholder="Por ejemplo: pasar los pedidos del mail a la planilla"></textarea></div>
+      <label class="check"><input type="checkbox" id="consent" required><span>Acepto que usen estos datos solo para responder mi consulta. <a href="privacidad.html" target="_blank" rel="noopener">Ver la política de privacidad</a></span></label>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="sitio">No completar</label><input id="sitio" name="sitio" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-blue" type="submit">Pedir el diagnóstico</button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+      <p id="formNote" style="font-size:13px;color:var(--g2);margin:0">Sin llamados de venta ni mails automáticos. Tu consulta nos llega directo a admin@gyro-tech.io.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="brand" style="color:#fff"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><mask id="gtko2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"></rect><ellipse cx="32" cy="32" rx="26.5" ry="9.62" fill="none" stroke="#000" stroke-width="3.8" transform="rotate(-28 32 32)"></ellipse><line x1="32" y1="5" x2="32" y2="59" stroke="#000" stroke-width="3.6"></line><circle cx="32" cy="32" r="5" fill="#000"></circle></mask><g mask="url(#gtko2)"><circle cx="32" cy="32" r="26" fill="#FFFFFF"></circle></g><line x1="32" y1="0" x2="32" y2="8" stroke="#FFFFFF" stroke-width="3.6"></line><line x1="32" y1="56" x2="32" y2="64" stroke="#FFFFFF" stroke-width="3.6"></line></svg><span>Gyro Tech</span></div><p style="margin-top:14px;max-width:320px">Tu empresa en movimiento, con el rumbo firme.</p></div>
+      <div><div class="eyebrow">Sitio</div><ul><li><a href="#como">Cómo trabajamos</a></li><li><a href="#que">Qué automatizamos</a></li><li><a href="#calculadora">Calcular horas</a></li><li><a href="#precios">Cotización</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#equipo">Quiénes somos</a></li></ul></div>
+      <div><div class="eyebrow">Contacto</div><ul><li><a href="mailto:admin@gyro-tech.io">admin@gyro-tech.io</a></li><li><a href="https://www.instagram.com/gyrotech.io/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.linkedin.com/company/gyrotech-io" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://www.tiktok.com/@gyrotech.io" target="_blank" rel="noopener">TikTok ↗</a></li><li><a href="https://wa.me/5491156389362" target="_blank" rel="noopener">WhatsApp ↗</a></li><li>Buenos Aires · LATAM · España</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Gyro Tech · <a href="privacidad.html" style="color:inherit">Política de privacidad</a></span><span>gyro-tech.io · Automatización con control</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ---- giroscopio del hero: gira el cardán, el eje queda quieto ----
+  var g = document.getElementById('heroGyro');
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(t, a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e;}
+  var back = el('ellipse',{cx:100,cy:100,rx:78,ry:26,fill:'none',stroke:'#8FB0F0','stroke-width':1.6,opacity:.45});
+  var ring = el('circle',{cx:100,cy:100,r:78,fill:'none',stroke:'#fff','stroke-width':2.2});
+  var gim = el('ellipse',{cx:100,cy:100,rx:30,ry:78,fill:'none',stroke:'#fff','stroke-width':1.4,opacity:.6});
+  var rotor = el('ellipse',{cx:100,cy:100,rx:34,ry:11,fill:'#fff'});
+  var front = el('path',{fill:'none',stroke:'#8FB0F0','stroke-width':3,'stroke-linecap':'round'});
+  el('line',{x1:100,y1:2,x2:100,y2:198,stroke:'#fff','stroke-width':2.2});
+  el('circle',{cx:100,cy:6,r:3.6,fill:'#fff'}); el('circle',{cx:100,cy:194,r:3.6,fill:'#fff'});
+  function draw(t){
+    var phi = t*0.00035, tilt = -28 + Math.sin(t*0.0004)*6;
+    gim.setAttribute('rx', Math.max(2, Math.abs(Math.cos(phi))*78).toFixed(2));
+    gim.setAttribute('transform','rotate(18 100 100)');
+    var ry = 22 + Math.sin(phi*1.3)*6;
+    back.setAttribute('ry', ry.toFixed(2)); back.setAttribute('transform','rotate('+tilt.toFixed(2)+' 100 100)');
+    front.setAttribute('d','M22 100 A78 '+ry.toFixed(2)+' 0 0 0 178 100');
+    front.setAttribute('transform','rotate('+tilt.toFixed(2)+' 100 100)');
+    rotor.setAttribute('transform','rotate('+tilt.toFixed(2)+' 100 100)');
+    rotor.setAttribute('ry', (9 + Math.sin(phi*1.3)*2.5).toFixed(2));
+  }
+  // pulso que recorre el cardán del hero
+  var hp = el('circle',{r:3.2,fill:'#fff'});
+  var hp2 = el('circle',{r:2.2,fill:'#C9D5EE',opacity:.8});
+  var _d = draw;
+  draw = function(t){ _d(t);
+    var tilt = (-28 + Math.sin(t*0.0004)*6)*Math.PI/180, ry = 22 + Math.sin(t*0.00035*1.3)*6;
+    [[hp,0],[hp2,Math.PI]].forEach(function(o){
+      var a = t*0.0011 + o[1], x = 78*Math.cos(a), y = ry*Math.sin(a);
+      o[0].setAttribute('cx',(100 + x*Math.cos(tilt) - y*Math.sin(tilt)).toFixed(2));
+      o[0].setAttribute('cy',(100 + x*Math.sin(tilt) + y*Math.cos(tilt)).toFixed(2));
+      o[0].setAttribute('opacity', Math.sin(a) > 0 ? 1 : .25);   // por detrás se apaga
+    });
+  };
+  draw(0);
+
+  // ---- motor común: cada animación corre solo si está en pantalla ----
+  var anims = [];
+  function anim(elm, fn){ var o={el:elm, fn:fn, on:false}; anims.push(o); fn(0); return o; }
+  if('IntersectionObserver' in window){
+    var vio=new IntersectionObserver(function(es){es.forEach(function(e){anims.forEach(function(a){ if(a.el===e.target) a.on=e.isIntersecting; });});});
+    setTimeout(function(){anims.forEach(function(a){vio.observe(a.el);});},0);
+  } else { setTimeout(function(){anims.forEach(function(a){a.on=true;});},0); }
+  anim(g, draw);
+  if(!reduce){ (function loop(t){ anims.forEach(function(a){ if(a.on) a.fn(t); }); requestAnimationFrame(loop); })(0); }
+
+  function mk(svg, t, a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+
+  // ---- sistemas que se enredan (problema) ----
+  var sy=document.getElementById('sysSvg');
+  var labels=['Mail','Planilla','CRM','Presupuesto','WhatsApp'], xs=[90,320,550,780,1010], ny=[60,110,52,112,64];
+  var paths=[], pairs=[[0,1],[1,2],[2,3],[3,4],[0,2],[1,3],[2,4],[4,1],[3,0]];
+  pairs.forEach(function(pr,i){
+    var a=pr[0],b=pr[1], x1=xs[a],y1=ny[a],x2=xs[b],y2=ny[b], bend=(i%2?-1:1)*(40+i*7);
+    var d='M'+x1+' '+y1+' C'+(x1+(x2-x1)*.3)+' '+(y1+bend)+' '+(x1+(x2-x1)*.7)+' '+(y2-bend)+' '+x2+' '+y2;
+    paths.push(mk(sy,'path',{d:d,fill:'none',stroke:i<4?'#C9D5EE':'#DCE5F4','stroke-width':i<4?1.6:1.2,'stroke-dasharray':i<4?'':'4 6'}));
+  });
+  labels.forEach(function(l,i){
+    var w=l.length*9+34;
+    mk(sy,'rect',{x:xs[i]-w/2,y:ny[i]-17,width:w,height:34,rx:17,fill:'#EEF2F9',stroke:'#C9D5EE'});
+    var tx=mk(sy,'text',{x:xs[i],y:ny[i]+5,'text-anchor':'middle','font-family':'JetBrains Mono, monospace','font-size':13,fill:'#12306B'}); tx.textContent=l;
+  });
+  var dots=[]; for(var k=0;k<7;k++){ dots.push({c:mk(sy,'circle',{r:4.5,fill:k%3?'#6F8BC4':'#12306B'}), p:(k*3)%pairs.length, sp:0.00010+k*0.000017, o:k*0.37}); }
+  anim(sy, function(t){
+    dots.forEach(function(d){ var P=paths[d.p], L=P.getTotalLength(), u=((t*d.sp)+d.o)%1, pt=P.getPointAtLength(u*L);
+      d.c.setAttribute('cx',pt.x.toFixed(1)); d.c.setAttribute('cy',pt.y.toFixed(1)); d.c.setAttribute('opacity',(Math.sin(u*Math.PI)).toFixed(2)); });
+  });
+
+  // ---- giroscopio azul (qué hacemos) ----
+  var mg=document.getElementById('metaGyro');
+  var mBack=mk(mg,'ellipse',{cx:100,cy:100,rx:78,ry:26,fill:'none',stroke:'#6F8BC4','stroke-width':1.4,opacity:.6});
+  mk(mg,'circle',{cx:100,cy:100,r:78,fill:'none',stroke:'#12306B','stroke-width':2.4});
+  var mGim=mk(mg,'ellipse',{cx:100,cy:100,rx:30,ry:78,fill:'none',stroke:'#6F8BC4','stroke-width':1.6,transform:'rotate(18 100 100)'});
+  var mRot=mk(mg,'ellipse',{cx:100,cy:100,rx:34,ry:11,fill:'#12306B'});
+  var mFront=mk(mg,'path',{fill:'none',stroke:'#2D4F94','stroke-width':3.2,'stroke-linecap':'round'});
+  mk(mg,'line',{x1:100,y1:6,x2:100,y2:194,stroke:'#12306B','stroke-width':2.6});
+  mk(mg,'circle',{cx:100,cy:8,r:4,fill:'#12306B'}); mk(mg,'circle',{cx:100,cy:192,r:4,fill:'#12306B'});
+  anim(mg, function(t){
+    var phi=t*0.0004, tilt=-28+Math.sin(t*0.00045)*7, ry=22+Math.sin(phi*1.2)*7;
+    mGim.setAttribute('rx',Math.max(2,Math.abs(Math.cos(phi))*78).toFixed(2));
+    mBack.setAttribute('ry',ry.toFixed(2)); mBack.setAttribute('transform','rotate('+tilt.toFixed(2)+' 100 100)');
+    mFront.setAttribute('d','M22 100 A78 '+ry.toFixed(2)+' 0 0 0 178 100'); mFront.setAttribute('transform','rotate('+tilt.toFixed(2)+' 100 100)');
+    mRot.setAttribute('transform','rotate('+tilt.toFixed(2)+' 100 100)'); mRot.setAttribute('ry',(9+Math.sin(phi*1.2)*2.5).toFixed(2));
+  });
+
+  // ---- fases (calculadora): cada giroscopio del patrón gira su cardán ----
+  var calcSec=document.getElementById('calculadora');
+  var fz=[].slice.call(calcSec.querySelectorAll('.calc-bg ellipse')).map(function(e){
+    var m=/rotate\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)/.exec(e.getAttribute('transform')||''); return m?{e:e,a:+m[1],x:m[2],y:m[3]}:null; }).filter(Boolean);
+  anim(calcSec, function(t){ fz.forEach(function(f,i){ f.e.setAttribute('transform','rotate('+(f.a+t*0.012).toFixed(1)+' '+f.x+' '+f.y+')'); }); });
+
+  // ---- dial con barrido (cómo medimos) ----
+  var dl=document.getElementById('dialSvg'), DX=115, DY=130, DR=100;
+  for(var i=0;i<=40;i++){ var an=Math.PI+Math.PI*i/40, L=i%10===0?16:(i%5===0?10:6);
+    mk(dl,'line',{x1:DX+Math.cos(an)*DR,y1:DY+Math.sin(an)*DR,x2:DX+Math.cos(an)*(DR-L),y2:DY+Math.sin(an)*(DR-L),stroke:i%10===0?'#12306B':'#6F8BC4','stroke-width':i%10===0?2:1.2}); }
+  mk(dl,'path',{d:'M'+(DX-DR+26)+' '+DY+' A'+(DR-26)+' '+(DR-26)+' 0 0 1 '+(DX+DR-26)+' '+DY,fill:'none',stroke:'#DCE5F4','stroke-width':6,'stroke-linecap':'round'});
+  var arc=mk(dl,'path',{fill:'none',stroke:'#12306B','stroke-width':6,'stroke-linecap':'round'});
+  var ndl=mk(dl,'line',{x1:DX,y1:DY,x2:DX,y2:DY-DR+20,stroke:'#12306B','stroke-width':2.6,'stroke-linecap':'round'});
+  mk(dl,'circle',{cx:DX,cy:DY,r:7,fill:'#fff',stroke:'#12306B','stroke-width':2.4});
+  var lb1=mk(dl,'text',{x:DX-DR,y:DY+18,'font-family':'JetBrains Mono, monospace','font-size':10,fill:'#4A5160'}); lb1.textContent='A MANO';
+  var lb2=mk(dl,'text',{x:DX+DR,y:DY+18,'text-anchor':'end','font-family':'JetBrains Mono, monospace','font-size':10,fill:'#12306B'}); lb2.textContent='CON AGENTE';
+  anim(dl, function(t){
+    var u=(Math.sin(t*0.0009)+1)/2, ang=Math.PI+Math.PI*(0.18+0.64*u), r=DR-26;
+    ndl.setAttribute('x2',(DX+Math.cos(ang)*(DR-22)).toFixed(1)); ndl.setAttribute('y2',(DY+Math.sin(ang)*(DR-22)).toFixed(1));
+    arc.setAttribute('d','M'+(DX-r)+' '+DY+' A'+r+' '+r+' 0 0 1 '+(DX+Math.cos(ang)*r).toFixed(1)+' '+(DY+Math.sin(ang)*r).toFixed(1));
+  });
+
+  // ---- órbitas suaves (contacto) ----
+  var ob=document.getElementById('orbitSvg'), ors=[];
+  for(var j=0;j<4;j++){ ors.push(mk(ob,'ellipse',{cx:100,cy:100,rx:30+j*20,ry:(30+j*20)*.36,fill:'none',stroke:j===1?'#8FB0F0':'#24427F','stroke-width':j===1?1.4:1})); }
+  var op=[0,1,2,3].map(function(j){return mk(ob,'circle',{r:2.4,fill:j===1?'#8FB0F0':'#2D4F94'});});
+  anim(ob, function(t){ ors.forEach(function(o,j){ var a=-28+Math.sin(t*0.0003+j)*10; o.setAttribute('transform','rotate('+a.toFixed(2)+' 100 100)');
+      var R=30+j*20, an=t*(0.0006-j*0.0001)+j, x=R*Math.cos(an), y=R*.36*Math.sin(an), ar=a*Math.PI/180;
+      op[j].setAttribute('cx',(100+x*Math.cos(ar)-y*Math.sin(ar)).toFixed(1)); op[j].setAttribute('cy',(100+x*Math.sin(ar)+y*Math.cos(ar)).toFixed(1)); }); });
+
+  // ---- tablero vivo ----
+  var tasks=[
+    {area:'COMERCIAL',t:'Pedido de presupuesto por mail',s2:'Un agente arma el presupuesto',f:'El total lo confirma una persona.'},
+    {area:'ADMINISTRACIÓN',t:'Cobranza de una factura vencida',s2:'Un agente redacta el aviso',f:'El mail sale cuando lo apruebas.'},
+    {area:'ATENCIÓN',t:'Consulta de un cliente por envío',s2:'Un agente prepara la respuesta',f:'Con el tono de tu empresa.'}
+  ];
+  var lis=[].slice.call(document.querySelectorAll('#lvSteps li')), bar=document.getElementById('lvBar');
+  var ti=0, st=0;
+  function paint(){
+    var k=tasks[ti];
+    document.getElementById('lvArea').textContent=k.area;
+    document.getElementById('lvTask').textContent=k.t;
+    document.getElementById('lvS2').textContent=k.s2;
+    lis.forEach(function(li,i){li.classList.toggle('done',i<st);li.classList.toggle('now',i===st);});
+    bar.style.width=(Math.min(st,3)/3*100)+'%';
+    document.getElementById('lvFoot').textContent = st>=3 ? k.f : 'Nada sale sin una persona.';
+  }
+  if(reduce){ st=3; paint(); }
+  else { paint(); setInterval(function(){ st++; if(st>4){ st=0; ti=(ti+1)%tasks.length; } paint(); }, 1500); }
+
+  // ---- sala animada ----
+  var sv=document.getElementById('salaSvg');
+  function se(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e;}
+  var CX=260, CY=190, RX=200, RY=78, TILT=-28*Math.PI/180;
+  function onOrbit(a){var x=RX*Math.cos(a), y=RY*Math.sin(a);return [CX+x*Math.cos(TILT)-y*Math.sin(TILT), CY+x*Math.sin(TILT)+y*Math.cos(TILT)];}
+  se('ellipse',{cx:CX,cy:CY,rx:RX,ry:RY,fill:'none',stroke:'#C9D5EE','stroke-width':1.5,transform:'rotate(-28 '+CX+' '+CY+')'});
+  se('ellipse',{cx:CX,cy:CY,rx:RX*0.62,ry:RY*0.62,fill:'none',stroke:'#DCE5F4','stroke-width':1,transform:'rotate(-28 '+CX+' '+CY+')'});
+  se('line',{x1:CX,y1:16,x2:CX,y2:364,stroke:'#12306B','stroke-width':2.4});
+  se('circle',{cx:CX,cy:18,r:4,fill:'#12306B'}); se('circle',{cx:CX,cy:362,r:4,fill:'#12306B'});
+  var okRing=se('circle',{cx:CX,cy:CY,r:16,fill:'#fff',stroke:'#12306B','stroke-width':2});
+  var okHalo=se('circle',{cx:CX,cy:CY,r:16,fill:'none',stroke:'#12306B','stroke-width':1.5,opacity:0});
+  var okTxt=se('text',{x:CX+26,y:CY+5,'font-family':'JetBrains Mono, monospace','font-size':12,fill:'#12306B'}); okTxt.textContent='TU OK';
+  var names=['HACEN','REVISAN','ANTICIPAN','SUPERVISAN'], angs=[Math.PI*0.95,Math.PI*1.45,Math.PI*1.95,Math.PI*0.45], nodes=[];
+  angs.forEach(function(a,i){var p=onOrbit(a);
+    var g=se('g',{});
+    var c=se('circle',{cx:p[0],cy:p[1],r:13,fill:'#fff',stroke:'#12306B','stroke-width':2},g);
+    var tx=se('text',{x:p[0],y:p[1]+(p[1]<CY?-22:32),'text-anchor':'middle','font-family':'JetBrains Mono, monospace','font-size':11.5,fill:'#12306B'},g); tx.textContent=names[i];
+    nodes.push(c);});
+  var drop=se('line',{x1:CX,y1:CY,x2:CX,y2:CY,stroke:'#8FB0F0','stroke-width':3,'stroke-dasharray':'4 5',opacity:0});
+  var pulse=se('circle',{cx:0,cy:0,r:7,fill:'#12306B'});
+  var roles=[].slice.call(document.querySelectorAll('#roles .role'));
+  var order=[0,1,2,3];
+  function sala(t){
+    var cyc=9000, u=(t%cyc)/cyc;            // 0–0,72 recorre la órbita, 0,72–1 baja al eje y espera el OK
+    var active=-1;
+    if(u<0.72){
+      var a0=angs[0], a1=angs[0]+Math.PI*2*0.75*(u/0.72)*1.0;
+      var p=onOrbit(a0+(a1-a0)); pulse.setAttribute('cx',p[0]); pulse.setAttribute('cy',p[1]); pulse.setAttribute('opacity',1);
+      active=Math.min(3,Math.floor((u/0.72)*3+0.5));
+      drop.setAttribute('opacity',0); okHalo.setAttribute('opacity',0); okRing.setAttribute('fill','#fff');
+    } else {
+      var v=(u-0.72)/0.28, last=onOrbit(angs[0]+Math.PI*2*0.75);
+      var k=Math.min(1,v*2.2);
+      pulse.setAttribute('cx',last[0]+(CX-last[0])*k); pulse.setAttribute('cy',last[1]+(CY-last[1])*k);
+      drop.setAttribute('x1',last[0]); drop.setAttribute('y1',last[1]); drop.setAttribute('opacity',.8);
+      if(k>=1){ pulse.setAttribute('opacity',0); okRing.setAttribute('fill','#12306B');
+        var h=(v*2.2-1)%1; okHalo.setAttribute('r',16+h*18); okHalo.setAttribute('opacity',(1-h)*0.8); }
+    }
+    nodes.forEach(function(n,i){n.setAttribute('fill',i===active?'#12306B':'#fff');});
+    roles.forEach(function(r,i){r.classList.toggle('on',i===active);});
+  }
+  // los nodos siguen el orden de la órbita: reubico ángulos en secuencia
+  angs=[Math.PI*0.95,Math.PI*0.95+Math.PI*0.5,Math.PI*0.95+Math.PI*1.0,Math.PI*0.95+Math.PI*1.5];
+  angs.forEach(function(a,i){var p=onOrbit(a);nodes[i].setAttribute('cx',p[0]);nodes[i].setAttribute('cy',p[1]);
+    var tx=nodes[i].nextSibling; tx.setAttribute('x',p[0]); tx.setAttribute('y',p[1]+(p[1]<CY?-22:32));});
+  if(reduce){ sala(9000*0.6); } else { (function lp(t){ sala(t); requestAnimationFrame(lp); })(0); }
+
+  // ---- entradas al hacer scroll ----
+  var rvs=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    rvs.forEach(function(r){io.observe(r);});
+  } else { rvs.forEach(function(r){r.classList.add('in');}); }
+
+  // ---- video: capítulos ----
+  var vid=document.getElementById('vid'), cb=[].slice.call(document.querySelectorAll('.chapters button'));
+  cb.forEach(function(b){ b.addEventListener('click', function(){ vid.currentTime=+b.dataset.t; var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){}); }); });
+  vid.addEventListener('timeupdate', function(){ var t=vid.currentTime, on=0; cb.forEach(function(b,i){ if(t>=+b.dataset.t) on=i; }); cb.forEach(function(b,i){ b.classList.toggle('on', i===on && t>0); }); });
+
+  // ---- nav: vidrio oscuro sobre azul noche, claro sobre blanco ----
+  var nav = document.getElementById('nav');
+  var darks = [].slice.call(document.querySelectorAll('.dark, .blue'));
+  function navTone(){
+    var y = 46, onDark = false;
+    darks.forEach(function(s){var r=s.getBoundingClientRect(); if(r.top<=y && r.bottom>=y) onDark=true;});
+    nav.classList.toggle('on-light', !onDark);
+  }
+  document.addEventListener('scroll', navTone, {passive:true}); window.addEventListener('resize', navTone); navTone();
+
+  // ---- menú móvil ----
+  var btn = document.getElementById('menuBtn'), panel = document.getElementById('mobilePanel');
+  function closeMenu(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Abrir menú');}
+  btn.addEventListener('click', function(){var o=!panel.classList.contains('open');panel.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));btn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');});
+  panel.addEventListener('click', function(e){ if(e.target.tagName==='A') closeMenu(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && panel.classList.contains('open')){closeMenu();btn.focus();} });
+
+  // ---- pestañas de áreas ----
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(tab, focus){
+    tabs.forEach(function(t){var on=t===tab;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click', function(){sel(t);});
+    t.addEventListener('keydown', function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();sel(tabs[(i+1)%tabs.length],true);}
+      if(e.key==='ArrowLeft'){e.preventDefault();sel(tabs[(i-1+tabs.length)%tabs.length],true);}
+    });
+  });
+
+  // ---- calculadora ----
+  var P=document.getElementById('cPeople'),H=document.getElementById('cHours'),S=document.getElementById('cShare');
+  function fmt(n,d){return n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function calc(){
+    var p=+P.value,h=+H.value,s=+S.value/100;
+    document.getElementById('oPeople').textContent = p + (p===1?' persona':' personas');
+    document.getElementById('oHours').textContent = h + (h===1?' hora':' horas');
+    document.getElementById('oShare').textContent = Math.round(s*100)+'%';
+    var month = p*h*4.3*s;
+    document.getElementById('rMonth').textContent = fmt(Math.round(month),0);
+    document.getElementById('rDays').textContent = fmt(month/8,1);
+  }
+  [P,H,S].forEach(function(x){x.addEventListener('input',calc);}); calc();
+
+  // ---- formulario: validación clara, sin envío todavía ----
+  var form=document.getElementById('form'), msg=document.getElementById('formMsg');
+  function check(id, ok){var f=document.getElementById(id);f.classList.toggle('invalid',!ok);var i=f.querySelector('input');i.setAttribute('aria-invalid',String(!ok));return ok;}
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var n=check('fName', document.getElementById('name').value.trim().length>1);
+    var m=check('fMail', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(document.getElementById('mail').value.trim()));
+    var c=document.getElementById('consent').checked;
+    msg.classList.add('show');
+    if(!n||!m){msg.textContent='Faltan datos: revisa los campos marcados.'; (n?document.getElementById('mail'):document.getElementById('name')).focus(); return;}
+    if(!c){msg.textContent='Para responderte necesitamos que aceptes el uso de tus datos.'; document.getElementById('consent').focus(); return;}
+    var btnSend=form.querySelector('button[type=submit]'); btnSend.disabled=true; btnSend.textContent='Enviando…';
+    msg.textContent='Enviando tu consulta…';
+    var datos=new URLSearchParams({nombre:document.getElementById('name').value.trim(),mail:document.getElementById('mail').value.trim(),empresa:document.getElementById('company').value.trim(),tarea:document.getElementById('task').value.trim(),acepto:'si',sitio:(document.getElementById('sitio')||{}).value||''});
+    fetch('https://script.google.com/macros/s/AKfycbyMq-hDXwPB4YqzFP3V5uZLKq0zqL6q0xqMKJgOiqH-rZA2S41I9Ch8utX9_ysfZw/exec',{method:'POST',mode:'no-cors',body:datos})
+      .then(function(){ form.reset(); msg.textContent='¡Listo! Recibimos tu consulta. Te respondemos en minutos para elegir día y hora.'; })
+      .catch(function(){ msg.textContent='No pudimos enviarla. Escríbenos a admin@gyro-tech.io y te respondemos igual.'; })
+      .then(function(){ btnSend.disabled=false; btnSend.textContent='Pedir el diagnóstico'; });
+  });
+})();
+</script>
+</body>
+</html>
